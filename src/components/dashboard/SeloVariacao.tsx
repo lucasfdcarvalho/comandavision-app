@@ -19,6 +19,7 @@ export function SeloVariacao({ variacao, variante = 'padrao' }: Props) {
 
     const estavel = Math.abs(variacao) < 0.5;
     const subiu = variacao > 0;
+    const percentual = formatarPercentual(Math.abs(variacao));
     
     // Cores adaptadas para contraste em fundo escuro ou padrão claro
     const ehEscuro = variante === 'escuro';
@@ -39,11 +40,9 @@ export function SeloVariacao({ variacao, variante = 'padrao' }: Props) {
     return (
         <View
             style={[styles.selo, { backgroundColor: corFundo }]}
-            accessibilityLabel={estavel ? 'Estável' : `${subiu ? 'Subiu' : 'Caiu'} ${formatarPercentual(Math.abs(variacao))}`}>
+            accessibilityLabel={estavel ? `Estável: ${percentual}` : `${subiu ? 'Subiu' : 'Caiu'} ${percentual}`}>
             <Feather name={icone} size={14} color={corTexto} />
-            {!estavel ? (
-                <Text style={[styles.texto, { color: corTexto }]}>{formatarPercentual(Math.abs(variacao))}</Text>
-            ) : null}
+            <Text style={[styles.texto, { color: corTexto }]}>{percentual}</Text>
         </View>
     );
 }
