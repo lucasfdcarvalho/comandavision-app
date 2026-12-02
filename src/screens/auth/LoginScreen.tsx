@@ -49,7 +49,7 @@ export function LoginScreen() {
     return (
         <KeyboardAvoidingView
             style={styles.flex}
-            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            behavior={Platform.select({ ios: 'padding', android: 'height' })}
             keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : undefined}>
             <ScrollView
                 contentContainerStyle={styles.scrollConteudo}
